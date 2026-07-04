@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-navy text-white font-body antialiased;
+  overflow-x: hidden;
+}
+
+/* Day theme overrides (toggled by clicking the moon 🌙) */
+html.day body {
+  @apply bg-slate-100 text-slate-800;
+}
+html.day .glass {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(37, 99, 235, 0.18);
+}
+
+@layer components {
+  /* Reusable glassmorphism surface */
+  .glass {
+    @apply rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl;
+    box-shadow: 0 20px 60px -20px rgba(15, 27, 61, 0.6);
+  }
+
+  /* Gradient text used for headings */
+  .text-gradient {
+    @apply bg-gradient-to-r from-sky via-primary to-blush bg-clip-text text-transparent;
+  }
+
+  .section-pad {
+    @apply mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32;
+  }
+
+  .eyebrow {
+    @apply mb-3 inline-block text-sm font-medium uppercase tracking-[0.35em] text-sky/80;
+  }
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#2563eb, #38bdf8);
+  border-radius: 999px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
